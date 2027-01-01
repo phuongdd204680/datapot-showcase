@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Datapot Showcase – Bản mô tả giải pháp</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; height: 297mm; }
+  body {
+    font-family: "Segoe UI", "Arial", sans-serif;
+    font-size: 7.65pt; line-height: 1.28; color: #1e293b;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page { width: 210mm; height: 297mm; padding: 6.5mm 8.5mm 6mm; overflow: hidden; display: flex; flex-direction: column; }
+  header {
+    background: linear-gradient(100deg, #1d4ed8 0%, #4f46e5 60%, #7c3aed 100%);
+    color: #fff; border-radius: 6px; padding: 2.8mm 4.2mm; margin-bottom: 2mm;
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  header .kicker { font-size: 6.5pt; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+  header h1 { font-size: 14pt; line-height: 1.15; margin-top: .5mm; }
+  header .sub { font-size: 7.8pt; opacity: .95; margin-top: .4mm; }
+  header .meta { text-align: right; font-size: 6.7pt; opacity: .92; line-height: 1.38; }
+  .notice {
+    border: 1px solid #f59e0b; background: #fffbeb; color: #78350f; border-radius: 4px;
+    padding: 1.3mm 2.4mm; margin-bottom: 2mm; font-size: 7.3pt;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 2.8mm; flex: 1; align-content: start; }
+  .full { grid-column: 1 / -1; }
+  section { border: 1px solid #e2e8f0; border-radius: 5px; padding: 1.8mm 2.4mm; background: #fff; }
+  h2 { font-size: 8.5pt; color: #1e3a8a; margin-bottom: .9mm; display: flex; align-items: center; gap: 1.5mm; }
+  h2 .n { background: #2563eb; color: #fff; border-radius: 3px; width: 4mm; height: 4mm; display: inline-flex; align-items: center; justify-content: center; font-size: 6.8pt; }
+  ul { padding-left: 3.2mm; }
+  li { margin-bottom: .4mm; }
+  b, strong { color: #0f172a; }
+  table { width: 100%; border-collapse: collapse; font-size: 7.3pt; }
+  th, td { text-align: left; vertical-align: top; padding: .7mm 1.2mm; border-bottom: 1px solid #eef2f7; }
+  th { background: #f1f5f9; color: #334155; font-weight: 600; }
+  .flow { display: flex; gap: 1.2mm; align-items: stretch; margin: .6mm 0 1mm; }
+  .step { flex: 1; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 4px; padding: 1.2mm 1.4mm; font-size: 7.1pt; position: relative; }
+  .step .t { font-weight: 700; color: #1d4ed8; display: block; margin-bottom: .3mm; }
+  .step.g { background: #ecfdf5; border-color: #a7f3d0; } .step.g .t { color: #047857; }
+  .step.a { background: #fef3c7; border-color: #fde68a; } .step.a .t { color: #b45309; }
+  .arrow { align-self: center; color: #94a3b8; font-weight: 700; }
+  .cols2 { columns: 2; column-gap: 4mm; }
+  .cols2 li { break-inside: avoid; }
+  .arch { display: flex; gap: 1.2mm; margin-bottom: 1mm; }
+  .box { flex: 1; border-radius: 4px; padding: 1.1mm 1.3mm; font-size: 7pt; border: 1px solid #cbd5e1; background: #f8fafc; }
+  .box .t { font-weight: 700; display: block; color: #0f172a; }
+  .box.sim { background: #fff7ed; border-color: #fdba74; }
+  .tag { display: inline-block; font-size: 6.3pt; padding: 0 1.2mm; border-radius: 2mm; background: #e0e7ff; color: #3730a3; font-weight: 600; margin-left: .8mm; vertical-align: 1px; }
+  .tag.p { background: #dcfce7; color: #166534; }
+  .tag.f { background: #f1f5f9; color: #475569; }
+  footer { margin-top: 2mm; font-size: 6.5pt; color: #64748b; display: flex; justify-content: space-between; border-top: 1px solid #e2e8f0; padding-top: 1.2mm; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="kicker">Bài khảo sát · Frontier AI Deployment Engineer · Datapot Analytics</div>
+      <h1>Datapot Showcase — “Góc sản phẩm học viên”</h1>
+      <div class="sub">Biểu mẫu ngắn + AI viết bài &amp; che dữ liệu + học viên đồng ý + Datapot kiểm duyệt → xuất bản an toàn</div>
+    </div>
+    <div class="meta">Bản mô tả giải pháp (1 trang)<br>Kèm bản mẫu chạy thử &amp; mã nguồn<br>12/2026</div>
+  </header>
+
+  <div class="notice"><b>Minh bạch về bản mẫu:</b> bản mẫu dùng <b>AI mô phỏng</b> (bộ máy luật &amp; mẫu câu tất định bằng Python, gắn nhãn <i>simulation: true</i>) — <b>không gọi dịch vụ AI/LLM thật</b>; toàn bộ khóa học, học viên, doanh nghiệp, ảnh chụp là <b>dữ liệu tổng hợp</b>. Các con số quy mô dưới đây là <b>giả định</b>, chưa phải số liệu thực tế.</div>
+
+  <div class="grid">
+    <section>
+      <h2><span class="n">1</span>Hiểu vấn đề</h2>
+      <p style="margin-bottom:1mm">Học viên Power BI, Fabric, AI &amp; Copilot (lớp mở và lớp doanh nghiệp) tạo nhiều sản phẩm giá trị nhưng hiếm khi chia sẻ. Bốn rào cản gốc:</p>
+      <ul>
+        <li><b>Không biết đăng ở đâu</b> – chưa có kênh chính thức, có cấu trúc.</li>
+        <li><b>Ngại viết</b> – biến dashboard thành bài chia sẻ tốn thời gian.</li>
+        <li><b>Sợ lộ dữ liệu công ty</b> – đặc biệt với học viên lớp doanh nghiệp.</li>
+        <li><b>Không thấy lợi ích</b> – thiếu ghi nhận, thiếu động lực.</li>
+      </ul>
+      <p style="margin-top:1mm">Phía Datapot: thu thập, biên tập, <b>xin phép đăng</b> đều thủ công, khó lưu bằng chứng đồng ý. <b>Giả định:</b> ~40–70 bài nộp/tháng, website và quy trình hiện tại chưa có luồng này.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">2</span>Các bên liên quan</h2>
+      <table>
+        <tr><th style="width:31%">Bên liên quan</th><th>Nhu cầu / mối lo chính</th></tr>
+        <tr><td><b>Học viên lớp mở</b></td><td>Xây portfolio nhanh, không phải tự viết dài.</td></tr>
+        <tr><td><b>Học viên lớp DN</b></td><td>Không lộ tên công ty, số liệu, thông tin nội bộ; được ẩn danh.</td></tr>
+        <tr><td><b>Giảng viên / Trợ giảng</b></td><td>Đề cử dự án tiêu biểu, bảo đảm chất lượng chuyên môn.</td></tr>
+        <tr><td><b>Marketing Datapot</b></td><td>Nguồn nội dung thật, đều đặn, có <b>bằng chứng đồng ý</b>.</td></tr>
+        <tr><td><b>Nhân sự – Đào tạo DN khách hàng</b></td><td>Bảo mật dữ liệu; thấy được kết quả đào tạo.</td></tr>
+        <tr><td><b>Kiểm duyệt viên Datapot</b></td><td>Duyệt nhanh, đủ thông tin rủi ro, có nhật ký kiểm toán.</td></tr>
+      </table>
+    </section>
+
+    <section class="full">
+      <h2><span class="n">3</span>Giải pháp đề xuất &amp; <span class="n" style="margin-left:1mm">4</span>Luồng xử lý chính</h2>
+      <p style="margin-bottom:1mm">Ứng dụng web <b>“Góc sản phẩm học viên”</b> gồm 4 phân hệ: <b>Cổng học viên</b>, <b>Bộ máy AI</b> (bản mẫu: mô phỏng), <b>Bảng điều khiển kiểm duyệt</b> và <b>Thư viện công khai</b>. Học viên chỉ cần vài dòng ghi chú + ảnh chụp; AI soạn bài và che dữ liệu; học viên quyết định cuối cùng; Datapot duyệt trước khi xuất bản.</p>
+      <div class="flow">
+        <div class="step"><span class="t">① Gửi</span>3 ghi chú ngắn (vấn đề – cách làm – kết quả), khóa học, công cụ, tối đa 3 ảnh.</div><div class="arrow">›</div>
+        <div class="step"><span class="t">② AI soạn nháp</span>3 tiêu đề, bài case study 4 phần, caption mạng xã hội, điểm chất lượng 0–100.</div><div class="arrow">›</div>
+        <div class="step a"><span class="t">③ Quét &amp; che</span>Phát hiện email, SĐT, mã định danh, tên DN, số liệu tài chính, khóa bí mật → che 1 chạm.</div><div class="arrow">›</div>
+        <div class="step"><span class="t">④ Học viên duyệt</span>Sửa tự do, chọn chế độ hiển thị tên, tích 3 ô đồng ý → chờ duyệt.</div><div class="arrow">›</div>
+        <div class="step a"><span class="t">⑤ Datapot kiểm duyệt</span>Xem nội dung, báo cáo quyền riêng tư, biên nhận đồng ý → Duyệt / Yêu cầu sửa / Từ chối.</div><div class="arrow">›</div>
+        <div class="step g"><span class="t">⑥ Xuất bản &amp; ghi nhận</span>Hiển thị trên thư viện công khai (có thể gắn nổi bật); +100 điểm &amp; huy hiệu khóa học.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n">5</span>Tính năng chính</h2>
+      <ul>
+        <li>Biểu mẫu hướng dẫn, nhận ảnh PNG/JPG/WEBP ≤ 5 MB <span class="tag p">bản mẫu</span></li>
+        <li>Công cụ che vùng nhạy cảm trên ảnh (HTML5 Canvas) <span class="tag p">bản mẫu</span></li>
+        <li>AI soạn tiêu đề, bài viết, caption, điểm &amp; gợi ý <span class="tag p">mô phỏng</span></li>
+        <li>Cảnh báo quyền riêng tư + “Che toàn bộ dữ liệu nhạy cảm” <span class="tag p">bản mẫu</span></li>
+        <li>Hàng đợi kiểm duyệt, vòng yêu cầu sửa &amp; nhật ký duyệt <span class="tag p">bản mẫu</span></li>
+        <li>Thư viện công khai: tìm kiếm, lọc theo khóa/ngành, nổi bật <span class="tag p">bản mẫu</span></li>
+        <li>Điểm thưởng (+100) &amp; huy hiệu ghi nhận một lần khi xuất bản <span class="tag p">bản mẫu</span></li>
+        <li>Giảng viên đề cử, ưu đãi khóa sau, thông báo email/Teams <span class="tag f">mở rộng</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="n">6</span>Quyền riêng tư &amp; cơ chế đồng ý</h2>
+      <ul>
+        <li><b>Chặn tệp gốc</b> (.pbix, .xlsx, .csv, .svg); kiểm tra định dạng thực của ảnh, xóa EXIF.</li>
+        <li><b>Quét theo luật</b> 6 nhóm dữ liệu; lớp DN được nâng mức nghiêm trọng. Còn lỗi <b>nghiêm trọng</b> → <b>không thể gửi duyệt</b>.</li>
+        <li><b>Ghi chú gốc giữ riêng tư</b>, không bao giờ hiển thị công khai; chỉ bản đã che được xuất bản.</li>
+        <li><b>Đồng ý 3 ô</b> (quyền sở hữu, đã làm sạch dữ liệu, cho phép đăng) gắn với <b>mã băm SHA-256</b> của nội dung; nội dung đổi → phải đồng ý lại (có phiên bản).</li>
+        <li>Chế độ <b>ẩn danh tổ chức</b> cho học viên DN; học viên có thể <b>rút đồng ý</b> → bài bị gỡ.</li>
+        <li>Admin <b>không được sửa</b> bài của học viên; chỉ bài <b>đã xuất bản</b> mới hiện công khai; mọi quyết định có nhật ký.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="n">7</span>Kiến trúc công nghệ</h2>
+      <div class="arch">
+        <div class="box"><span class="t">Frontend</span>Next.js 14, TypeScript, Tailwind, shadcn/ui</div>
+        <div class="box"><span class="t">Backend</span>FastAPI, Pydantic v2, SQLAlchemy 2, Alembic</div>
+        <div class="box"><span class="t">Dữ liệu</span>PostgreSQL 16 (9 bảng), lưu ảnh cục bộ</div>
+        <div class="box sim"><span class="t">AI mô phỏng</span>Luật + mẫu câu, chạy offline, tất định</div>
+      </div>
+      <ul>
+        <li>Đóng gói <b>Docker Compose</b> (db · backend · frontend), tự tạo bảng và nạp dữ liệu tổng hợp.</li>
+        <li>Máy trạng thái 8 trạng thái kiểm soát luồng; phân quyền phía máy chủ theo vai trò &amp; chủ sở hữu.</li>
+        <li>Bản mẫu dùng <b>bộ chuyển vai trò demo</b> thay cho đăng nhập (bị chặn ở môi trường production).</li>
+        <li><b>Lộ trình (chưa triển khai):</b> thay bộ máy mô phỏng bằng LLM (vd. Azure OpenAI) có kiểm soát prompt; đăng nhập SSO/Microsoft 365; lưu trữ đám mây; thông báo tự động.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="n">8</span>Giá trị kinh doanh kỳ vọng</h2>
+      <ul>
+        <li><b>Học viên:</b> có bài chia sẻ chỉn chu từ vài dòng ghi chú; yên tâm về dữ liệu; được ghi nhận bằng điểm &amp; huy hiệu.</li>
+        <li><b>Datapot:</b> chuyển thu thập – biên tập – xin phép thủ công thành một luồng có cấu trúc; đội ngũ tập trung vào khâu duyệt; mỗi bài có biên nhận đồng ý lưu vết.</li>
+        <li><b>Marketing:</b> thư viện sản phẩm thật theo khóa học làm bằng chứng chất lượng đào tạo.</li>
+        <li><b>DN khách hàng:</b> dữ liệu được bảo vệ mặc định, có thể thấy sản phẩm học viên của mình.</li>
+        <li><b>Chỉ số cần đo khi thí điểm</b> (chưa có số liệu thực): số bài nộp/tháng, tỉ lệ được duyệt, thời gian nộp → xuất bản, số lỗi dữ liệu bị chặn, lượt xem thư viện.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    <span>Bản mẫu chạy trọn luồng: học viên gửi → AI mô phỏng → che dữ liệu → học viên đồng ý → admin duyệt &amp; xuất bản → thư viện công khai.</span>
+    <span>AI mô phỏng · Dữ liệu tổng hợp</span>
+  </footer>
+</div>
+</body>
+</html>
