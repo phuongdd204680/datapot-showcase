@@ -7,6 +7,21 @@ Prototype for the Datapot **Frontier AI Deployment Engineer** assessment. It hel
 
 - One-page solution proposal (Vietnamese): [deliverables/Datapot_Solution_Proposal.pdf](deliverables/Datapot_Solution_Proposal.pdf)
 - Demo script (3–5 min): [deliverables/DEMO_SCRIPT.md](deliverables/DEMO_SCRIPT.md)
+- Cloud deployment guide: [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md)
+
+## Live Cloud Demo (Free Tier)
+
+| Component | Platform | URL / Status |
+| :--- | :--- | :--- |
+| **Frontend (Web App)** | Vercel (Hobby Free) | https://datapot-showcase.vercel.app |
+| **Backend (FastAPI)** | Render (Free Web Service, Singapore) | https://datapot-showcase-api.onrender.com |
+| **API Docs (Swagger)** | Render | https://datapot-showcase-api.onrender.com/docs |
+| **Health / DB Check** | Render + Neon | https://datapot-showcase-api.onrender.com/api/v1/health/db |
+| **Database** | Neon PostgreSQL (Free Tier, Singapore) | Managed PostgreSQL (Alembic migrated + seeded) |
+| **Source Repository** | GitHub (Private) | https://github.com/phuongdd204680/datapot-showcase |
+
+> [!NOTE]
+> Render Free Web Services spin down after 15 minutes of inactivity. The first request after an idle period may take ~30–50 seconds to cold-start before returning normally.
 
 ---
 
